@@ -28,6 +28,9 @@ Successfully deployed certificate for xionghao.site to /etc/nginx/conf.d/html5.c
 Successfully deployed certificate for www.xionghao.site to /etc/nginx/conf.d/html5.conf
 Congratulations! You have successfully enabled HTTPS on https://xionghao.site and https://www.xionghao.site
 '''
+## 设置certbot的 证书自动续期更新
+echo "0 3 * * * /usr/bin/certbot renew --quiet --deploy-hook 'systemctl reload nginx'" | crontab -
+
 
 ## docker 的确很好，简单学了个皮毛。docker按照mysql,tomcat,redis,nginx这些很方便；docker-mysql消耗内存还少
 
